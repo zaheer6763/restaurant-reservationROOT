@@ -1,0 +1,28 @@
+{
+  "root": true,
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "extends": ["eslint:recommended", "plugin:node/recommended", "prettier"],
+  "plugins": ["node"],
+  "rules": {
+    "no-console": ["warn", { "allow": ["error"] }],
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "node/no-unpublished-require": "off",
+    "node/no-missing-require": "off",
+    "consistent-return": "off",
+    "no-process-exit": "off"
+  },
+  "ignorePatterns": ["node_modules/", "coverage/"],
+  "overrides": [
+    {
+      "files": ["tests/**/*.js"],
+      "env": { "jest": true }
+    }
+  ]
+}

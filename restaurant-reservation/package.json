@@ -1,0 +1,27 @@
+{
+  "name": "restaurant-reservation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restaurant Reservation Management System — monorepo root",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -n SERVER,CLIENT -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "seed": "npm run seed -w server",
+    "lint": "npm run lint -w server && npm run lint -w client",
+    "lint:fix": "npm run lint:fix -w server && npm run lint:fix -w client",
+    "format": "npm run format -w server && npm run format -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
